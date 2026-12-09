@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IZAHEON - OFFICE DESKTOP</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Tahoma,"Malgun Gothic",sans-serif;
+  overflow:hidden;color:#111;font-size:13px;
+  background:#5aa8df;
+}
+button{font:inherit;cursor:pointer}
+.desktop{
+  height:calc(100dvh - 34px);position:relative;overflow:hidden;
+  background:linear-gradient(#4ca4e8 0%,#9bd8f5 54%,#76bd52 55%,#347b35 100%);
+}
+.sun{
+  position:absolute;right:13%;top:9%;width:65px;height:65px;
+  background:#fff5a8;border-radius:50%;box-shadow:0 0 25px #fff8b5;
+}
+.cloud{
+  position:absolute;width:110px;height:27px;background:#fff;
+  border-radius:30px;opacity:.9;
+}
+.cloud:before,.cloud:after{
+  content:"";position:absolute;background:#fff;border-radius:50%;
+}
+.cloud:before{width:42px;height:42px;left:17px;top:-20px}
+.cloud:after{width:52px;height:48px;right:15px;top:-24px}
+.c1{top:17%;left:13%}.c2{top:30%;right:22%;transform:scale(.7)}
+.hill{
+  position:absolute;bottom:0;width:130%;height:33%;
+  left:-15%;background:#399344;border-radius:50% 50% 0 0/35% 35% 0 0;
+}
+.hill.back{bottom:9%;height:23%;background:#70b74d;left:25%;opacity:.95}
+.tree{
+  position:absolute;bottom:18%;width:12px;height:48px;background:#76502f;
+  image-rendering:pixelated;
+}
+.tree:before{
+  content:"";position:absolute;left:-17px;top:-27px;width:46px;height:43px;
+  background:#236c35;clip-path:polygon(50% 0,100% 55%,75% 55%,100% 100%,0 100%,25% 55%,0 55%);
+}
+.t1{left:12%}.t2{right:16%;transform:scale(.75)}
+.flower{
+  position:absolute;bottom:9%;color:#fff6a8;font-size:20px;
+  text-shadow:1px 1px #347b35;image-rendering:pixelated
+}
+.f1{left:24%}.f2{left:40%}.f3{right:30%}.f4{right:12%}
+.desktop-icons{
+  position:absolute;top:12px;left:10px;display:grid;
+  grid-template-columns:76px;gap:13px;z-index:2;
+}
+.desktop-icon{
+  width:72px;min-height:68px;border:1px solid transparent;
+  background:transparent;color:white;text-shadow:1px 1px 2px #222;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:4px 2px;
+}
+.desktop-icon:active,.desktop-icon:focus{
+  background:#ffffff55;border:1px dotted white;outline:0;
+}
+.desktop-icon .symbol{font-size:29px;text-shadow:1px 2px #333}
+.desktop-icon span:last-child{font-size:12px}
+.status{
+  position:absolute;right:12px;top:12px;color:white;
+  text-align:right;text-shadow:1px 1px 2px #333;line-height:1.7;
+}
+.taskbar{
+  height:34px;background:linear-gradient(#d9d9d9,#b9b9b9);
+  border-top:2px solid white;display:flex;align-items:center;
+  padding:3px;gap:5px;position:relative;z-index:20;
+}
+.start{
+  height:27px;padding:0 13px;font-weight:bold;
+  border:2px outset #eee;background:linear-gradient(#65c85b,#23852c);
+  color:white;text-shadow:1px 1px #245324;
+}
+.task-button{
+  border:2px inset #eee;background:#ccc;padding:4px 10px;
+  max-width:150px;overflow:hidden;white-space:nowrap;
+}
+.clock{margin-left:auto;padding:0 9px;border:1px inset #eee;height:25px;
+display:flex;align-items:center}
+.window{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(570px,92vw);max-height:78vh;overflow:auto;
+  background:#d4d0c8;border:2px solid white;
+  border-right-color:#555;border-bottom-color:#555;
+  box-shadow:3px 4px 0 #2227;z-index:10;
+}
+.window.hidden{display:none}
+.titlebar{
+  background:linear-gradient(90deg,#071b65,#1769b6);
+  color:white;font-weight:bold;padding:5px 6px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.close{
+  color:#111;background:#ddd;border:2px outset white;
+  width:21px;height:20px;font-weight:bold;line-height:14px;
+}
+.window-content{padding:14px;min-height:130px}
+.window-content textarea{
+  width:100%;height:150px;resize:vertical;
+  border:2px inset #aaa;padding:8px;
+}
+.fake-link{color:#00e;text-decoration:underline;cursor:pointer}
+.mail-row{padding:9px;border-bottom:1px solid #aaa}
+.mail-row small{color:#555}
+.start-menu{
+  position:absolute;bottom:34px;left:3px;width:220px;
+  background:#ddd;border:2px outset white;z-index:30;padding:8px;
+}
+.start-menu.hidden{display:none}
+.start-menu button{
+  display:block;width:100%;text-align:left;padding:8px;
+  border:0;background:transparent;
+}
+.start-menu button:hover{background:#193b87;color:white}
+.ad{
+  position:absolute;right:12px;bottom:12px;width:min(260px,75vw);
+  background:#fff5ce;border:3px ridge #eee;z-index:12;
+  box-shadow:3px 3px 0 #2228;
+}
+.ad-head{background:#173d86;color:white;padding:5px;font-weight:bold}
+.ad-body{padding:12px;text-align:center;line-height:1.8}
+.ad-link{font-weight:bold;color:#d0008b;text-decoration:underline;
+cursor:pointer;font-size:14px}
+.ad-x{float:right;border:1px outset white;background:#ddd}
+.shop{
+  position:fixed;inset:0;background:#0009;z-index:50;
+  display:none;overflow:auto;padding:12px;
+}
+.shop.show{display:block}
+.shop-page{
+  max-width:850px;margin:10px auto;padding:14px;
+  border:7px ridge #ff4bd8;
+  background:repeating-linear-gradient(45deg,#ff8bd8 0 18px,
+  #fff66d 18px 36px,#8bffff 36px 54px,#c58bff 54px 72px);
+  box-shadow:0 0 25px #ff00d9;
+}
+.shop-title{
+  text-align:center;font-size:clamp(25px,6vw,48px);
+  color:#fff;text-shadow:3px 3px #f000a5,-2px -2px #00aaff;
+  background:#ff00b7;border:5px ridge yellow;padding:12px;
+}
+.shop-sub{text-align:center;font-weight:bold;color:#9b006e;
+font-size:17px;text-shadow:1px 1px white;margin:12px}
+.shop-notice{
+  background:#fff8;border:3px dotted #f000ad;padding:8px;
+  text-align:center;font-weight:bold;margin:12px 0;
+}
+.products{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+  gap:12px;
+}
+.product{
+  background:#fff5;border:4px ridge #ff4bd8;padding:10px;
+  text-align:center;box-shadow:3px 3px #ff00a866;
+}
+.product .emoji{font-size:42px}
+.product h3{margin:6px 0;color:#92005e}
+.price{font-weight:bold;color:#b00000;margin:8px 0}
+.buy{
+  background:linear-gradient(#ffff00,#ff8a00);border:3px outset white;
+  padding:7px 12px;font-weight:bold;color:#78004f;
+}
+.shop-close{
+  display:block;margin:15px auto;background:#fff;
+  border:3px outset #eee;padding:8px 20px;font-weight:bold;
+}
+#toast{
+  display:none;position:fixed;z-index:80;left:50%;top:40%;
+  transform:translate(-50%,-50%);background:#fff8b9;
+  border:5px ridge #f0a000;padding:22px;text-align:center;
+  font-size:18px;font-weight:bold;box-shadow:0 0 0 100vmax #0008;
+  width:min(340px,90vw);
+}
+#toast button{margin-top:14px;padding:6px 18px}
+@media(max-width:500px){
+  .desktop-icons{grid-template-columns:65px 65px;gap:5px}
+  .desktop-icon{width:62px}
+  .status{font-size:10px;top:auto;bottom:12px;right:8px}
+  .ad{bottom:10px}
+  .window{top:47%}
+}
+</style>
+</head>
+<body>
+<main class="desktop">
+  <div class="sun"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div>
+  <div class="hill back"></div><div class="hill"></div>
+  <div class="tree t1"></div><div class="tree t2"></div>
+  <div class="flower f1">✿</div><div class="flower f2">✿</div>
+  <div class="flower f3">✿</div><div class="flower f4">✿</div>
+
+  <div class="desktop-icons">
+    <button class="desktop-icon" onclick="openApp('mail')">
+      <span class="symbol">📨</span><span>메일함</span>
+    </button>
+    <button class="desktop-icon" onclick="openApp('internet')">
+      <span class="symbol">🌐</span><span>인터넷</span>
+    </button>
+    <button class="desktop-icon" onclick="openApp('trash')">
+      <span class="symbol">🗑️</span><span>휴지통</span>
+    </button>
+    <button class="desktop-icon" onclick="openApp('memo')">
+      <span class="symbol">📝</span><span>메모함</span>
+    </button>
+    <button class="desktop-icon" onclick="openApp('docs')">
+      <span class="symbol">📁</span><span>내 문서</span>
+    </button>
+    <button class="desktop-icon" onclick="openApp('calc')">
+      <span class="symbol">🧮</span><span>계산기</span>
+    </button>
+  </div>
+
+  <div class="status">
+    USER: UNKNOWN<br>
+    LAST LOGIN: 08:43<br>
+    SYSTEM STATUS: NORMAL?
+  </div>
+
+  <section id="mail" class="window hidden">
+    <div class="titlebar">📨 메일함 <button class="close" onclick="closeApp('mail')">×</button></div>
+    <div class="window-content">
+      <div class="mail-row"><b>[업무] 금일 보고서 확인 요청</b><br><small>보낸 사람: 인사팀 / 08:12</small></div>
+      <div class="mail-row"><b>[알림] 읽지 않은 메일이 있습니다.</b><br><small>보낸 사람: 알 수 없음 / 시간 정보 없음</small></div>
+      <div class="mail-row"><b>제목 없음</b><br><small>보낸 사람: SYSTEM / 방금 전</small></div>
+    </div>
+  </section>
+
+  <section id="internet" class="window hidden">
+    <div class="titlebar">🌐 인터넷 익스플로러 <button class="close" onclick="closeApp('internet')">×</button></div>
+    <div class="window-content">
+      <p>주소: <input value="http://company.intranet/" style="width:70%"></p>
+      <hr>
+      <h3>페이지를 표시할 수 없습니다.</h3>
+      <p>요청하신 페이지에 연결할 수 없습니다.</p>
+      <p class="fake-link" onclick="openShop()">알 수 없는 외부 링크</p>
+    </div>
+  </section>
+
+  <section id="trash" class="window hidden">
+    <div class="titlebar">🗑️ 휴지통 <button class="close" onclick="closeApp('trash')">×</button></div>
+    <div class="window-content">
+      <p>휴지통이 비어 있습니다.</p>
+      <small>※ 삭제된 항목 1개를 찾을 수 없습니다.</small>
+    </div>
+  </section>
+
+  <section id="memo" class="window hidden">
+    <div class="titlebar">📝 메모장 <button class="close" onclick="closeApp('memo')">×</button></div>
+    <div class="window-content">
+      <textarea placeholder="메모를 입력하세요..."></textarea>
+      <p><small>※ 메모는 현재 브라우저 화면에서만 유지됩니다.</small></p>
+    </div>
+  </section>
+
+  <section id="docs" class="window hidden">
+    <div class="titlebar">📁 내 문서 <button class="close" onclick="closeApp('docs')">×</button></div>
+    <div class="window-content">
+      <p>📄 근무일지_최종.doc</p>
+      <p>📄 업무기록_백업.doc</p>
+      <p>📁 오래된 자료</p>
+      <p>📄 열람하지_마시오.txt</p>
+    </div>
+  </section>
+
+  <section id="calc" class="window hidden">
+    <div class="titlebar">🧮 계산기 <button class="close" onclick="closeApp('calc')">×</button></div>
+    <div class="window-content">
+      <input id="calcInput" placeholder="예: 12+34*2" style="width:100%;padding:9px">
+      <button onclick="calculate()" style="margin-top:8px">계산</button>
+      <p id="calcResult">결과: </p>
+    </div>
+  </section>
+
+  <div class="ad" id="ad">
+    <div class="ad-head">광고 알림 <button class="ad-x" onclick="hideAd()">×</button></div>
+    <div class="ad-body">
+      <b>우주 쇼핑몰</b><br>
+      ※외계에서 온 멋진 물건※~!!<br>
+      <span class="ad-link" onclick="openShop()"> &gt;&gt;나는*물건*을 본다 </span>
+    </div>
+  </div>
+
+  <div class="start-menu hidden" id="startMenu">
+    <b>IZAHEON COMPUTER</b><hr>
+    <button onclick="openApp('mail')">📨 메일함</button>
+    <button onclick="openApp('memo')">📝 메모장</button>
+    <button onclick="openApp('calc')">🧮 계산기</button>
+    <button onclick="closeStart()">닫기</button>
+  </div>
+</main>
+
+<footer class="taskbar">
+  <button class="start" onclick="toggleStart()">⊞ 시작</button>
+  <button class="task-button" onclick="openApp('mail')">메일함</button>
+  <button class="task-button" onclick="openApp('memo')">메모장</button>
+  <div class="clock" id="clock">00:00</div>
+</footer>
+
+<div class="shop" id="shop">
+  <div class="shop-page">
+    <div class="shop-title">★ 우주 쇼핑몰 ★</div>
+    <div class="shop-sub">※ 외계에서 온 멋진 물건 ※~!!</div>
+    <div class="shop-notice">WELCOME!! 지구인 고객님 환영합니다!!</div>
+    <div class="products" id="products"></div>
+    <button class="shop-close" onclick="closeShop()">쇼핑몰 나가기</button>
+  </div>
+</div>
+
+<div id="toast">
+  <div>성공 구매! 물건이 로켓을 탔다!</div>
+  <button onclick="closeToast()">확인</button>
+</div>
+
+<script>
+const apps=['mail','internet','trash','memo','docs','calc'];
+function openApp(id){
+  document.getElementById(id).classList.remove('hidden');
+  closeStart();
+}
+function closeApp(id){
+  document.getElementById(id).classList.add('hidden');
+}
+function toggleStart(){
+  document.getElementById('startMenu').classList.toggle('hidden');
+}
+function closeStart(){
+  document.getElementById('startMenu').classList.add('hidden');
+}
+function hideAd(){
+  document.getElementById('ad').style.display='none';
+}
+function openShop(){
+  document.getElementById('shop').classList.add('show');
+}
+function closeShop(){
+  document.getElementById('shop').classList.remove('show');
+}
+function buy(){
+  document.getElementById('toast').style.display='block';
+}
+function closeToast(){
+  document.getElementById('toast').style.display='none';
+}
+function calculate(){
+  const value=document.getElementById('calcInput').value.trim();
+  const result=document.getElementById('calcResult');
+  if(!/^[0-9+\-*/().\s]+$/.test(value)){
+    result.textContent='결과: 계산할 수 없습니다.';return;
+  }
+  try{
+    const answer=Function('"use strict";return ('+value+')')();
+    result.textContent='결과: '+(Number.isFinite(answer)?answer:'오류');
+  }catch(e){result.textContent='결과: 오류';}
+}
+const items=[
+ ['앨리스 피크닉세트','₩11,999,999','🧺'],
+ ['해피 메이커','₩27,999,999★','🎁'],
+ ['멋쟁이 토마토','₩8,999,999','🍅'],
+ ['혈욕조','₩29,999,999','🛁'],
+ ['노스텔지어 캔디','₩12,999,999★','🍬'],
+ ['※할인!※ 은화 뱀','₩4,999,999','🐍'],
+ ['우리가 도움!','₩66,666,666','👽']
+];
+document.getElementById('products').innerHTML=items.map(item=>`
+ <article class="product">
+   <div class="emoji">${item[2]}</div>
+   <h3>${item[0]}</h3>
+   <div class="price">${item[1]}</div>
+   <button class="buy" onclick="buy()">구매하기!</button>
+ </article>
+`).join('');
+function updateClock(){
+ const d=new Date();
+ document.getElementById('clock').textContent=
+ String(d.getHours()).padStart(2,'0')+':'+
+ String(d.getMinutes()).padStart(2,'0');
+}
+updateClock();setInterval(updateClock,10000);
+setTimeout(()=>{
+ const ad=document.getElementById('ad');
+ if(ad)ad.style.display='block';
+},1800);
+</script>
+</body>
+</html>
